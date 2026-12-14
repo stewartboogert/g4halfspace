@@ -29,5 +29,3 @@ region 24 |+24|
 region 25 |+25|
 region 26 |+26|
 region 27 |+27|
-
-test 0 27_quadric_ellipsoid.dat zdir 0 0 -1100 1

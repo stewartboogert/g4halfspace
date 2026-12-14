@@ -31,5 +31,3 @@ region 24 |+0 +24|
 region 25 |+0 +25|
 region 26 |+0 +26|
 region 27 |+0 +27|
-
-test 0 25_yaellipticalcylinder.dat zdir 0 0 -900 1

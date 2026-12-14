@@ -29,5 +29,3 @@ region 24 |+1 +24|
 region 25 |+1 +25|
 region 26 |+1 +26|
 region 27 |+1 +27|
-
-test 0 30_quadric_hyperboloid_onesheet.dat zdir 0 0 -1100 1

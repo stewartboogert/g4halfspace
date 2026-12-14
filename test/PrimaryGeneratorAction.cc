@@ -23,7 +23,7 @@ PrimaryGeneratorAction::PrimaryGeneratorAction()
 }
 
 PrimaryGeneratorAction::PrimaryGeneratorAction(G4HalfSpaceTest *test)
-  : G4VUserPrimaryGeneratorAction(), fParticleGun(0), _test(test)
+  : G4VUserPrimaryGeneratorAction(), fParticleGun(0)
 {
   G4int n_particle = 1;
   fParticleGun = new G4ParticleGun(n_particle);
@@ -42,24 +42,12 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-    if(_test == nullptr) {
-      G4ThreeVector v(0, 0, 1);
-      fParticleGun->SetParticlePosition(
-        G4ThreeVector(1100 * (G4UniformRand() - 0.5) * mm,
-                      1100 * (G4UniformRand() - 0.5) * mm,
-                      -1100 * mm));
-      v = v / v.mag();
-      fParticleGun->SetParticleMomentumDirection(v);
-    }
-    else {
-      _test->current_test()++;
-      G4ThreeVector dir = _test->direction();
-      G4ThreeVector pos = _test->position();
-
-      std::cout << "PrimaryGeneratorAction::GeneratePrimaries> test "
-                << pos << " " << dir << std::endl;
-      fParticleGun->SetParticlePosition(pos);
-      fParticleGun->SetParticleMomentumDirection(dir);
-    }
+  G4ThreeVector v(0, 0, 1);
+  fParticleGun->SetParticlePosition(
+    G4ThreeVector(1100 * (G4UniformRand() - 0.5) * mm,
+                  1100 * (G4UniformRand() - 0.5) * mm,
+                  -1100 * mm));
+  v = v / v.mag();
+  fParticleGun->SetParticleMomentumDirection(v);
   fParticleGun->GeneratePrimaryVertex(anEvent);
 }

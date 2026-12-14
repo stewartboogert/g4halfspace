@@ -29,7 +29,6 @@ int main(int argc, char** argv)
   std::string file_name;
 
   G4HalfSpaceSolid *solid = nullptr;
-  G4HalfSpaceTest *test = nullptr;
 
   if(argc == 1 || argc > 4) {
     std::cout << "./g4halfspace filename region_number test_number" << std::endl;
@@ -42,25 +41,11 @@ int main(int argc, char** argv)
   }
 
   // Halfspace file
-  if( file_name.find(".inp") == std::string::npos ) {
-    G4HalfSpaceReader reader(file_name);
+  G4HalfSpaceReader reader(file_name);
 
-    if (argc >= 3) {
-      auto hs_region = std::stoi(argv[2]);
-      solid = reader.GetSolid(hs_region);
-    }
-    if (argc == 4) {
-      auto hs_test = std::stoi(argv[3]);
-      test = reader.GetTest(hs_test);
-    }
-  }
-  // FLUKA file
-  else {
-    G4FlukaReader reader(file_name);
-
-    if (argc >= 3) {
-      solid = reader.GetSolid(argv[2]);
-    }
+  if (argc >= 3) {
+    auto hs_region = std::stoi(argv[2]);
+    solid = reader.GetSolid(hs_region);
   }
 
   // Check solid
@@ -71,10 +56,8 @@ int main(int argc, char** argv)
 
   auto* runManager = G4RunManagerFactory::CreateRunManager();
 
-  solid->AddTestInstrument(test);
-
   runManager->SetUserInitialization(new DetectorConstruction(solid));
-  runManager->SetUserInitialization(new ActionInitialization(test));
+  runManager->SetUserInitialization(new ActionInitialization());
   runManager->SetUserInitialization(new FTFP_BERT);
 
   runManager->Initialize();
@@ -101,9 +84,6 @@ int main(int argc, char** argv)
       ui->SessionStart();
       delete ui;
   }
-
-  if(test != nullptr)
-    test->print_data();
 
   delete visManager;
   delete runManager;

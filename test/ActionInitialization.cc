@@ -5,13 +5,7 @@
 #include "G4HalfSpaceTest.hh"
 
 ActionInitialization::ActionInitialization() :
-  G4VUserActionInitialization(),
-  _test(nullptr)
-{}
-
-ActionInitialization::ActionInitialization(G4HalfSpaceTest *test) :
-  G4VUserActionInitialization(),
-  _test(test)
+  G4VUserActionInitialization()
 {}
 
 ActionInitialization::~ActionInitialization() {}
@@ -20,10 +14,5 @@ void ActionInitialization::BuildForMaster() const {}
 
 void ActionInitialization::Build() const
 {
-  if(_test == nullptr) {
-    SetUserAction(new PrimaryGeneratorAction());
-  }
-  else {
-    SetUserAction(new PrimaryGeneratorAction(_test));
-  }
+  SetUserAction(new PrimaryGeneratorAction());
 }
