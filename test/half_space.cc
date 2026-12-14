@@ -2,7 +2,7 @@
 #include "G4HalfSpaceZone.hh"
 #include "G4HalfSpacePlane.hh"
 #include "G4ThreeVector.hh"
-#include "G4FlukaReader.hh"
+#include "G4FLUKALoader.hh"
 
 #include "G4BooleanSolid.hh"
 #include "G4GDMLParser.hh"

@@ -4,10 +4,9 @@
 #include "G4String.hh"
 #include "G4Types.hh"
 
-#include "G4HalfSurface.hh"
-#include "G4HalfSolid.hh"
 #include "G4FLUKAMessenger.hh"
 
+#include <G4AffineTransform.hh>
 #include <G4PVPlacement.hh>
 
 #include <array>
@@ -205,7 +204,6 @@ public:
   std::vector<Rot_defi> GetRot_defi(const G4String& name);
   G4FLUKALoader::Region GetRegion(const G4String& name);
 
-  G4HalfSolid* GetHalfSolid(const G4String& region_name);
   G4PVPlacement* GetPVPlacement(const G4String& region_name);
 
 private:
@@ -228,8 +226,8 @@ private:
   std::vector<G4String> fTransformStack;
 
   std::map<G4String, G4AffineTransform*> fTransformMap;
-  std::map<G4String, G4HalfSurface*> fSurfaceMap;
-  std::map<G4String, G4HalfSolid*> fSolidMap;
+  //std::map<G4String, G4HalfSurface*> fSurfaceMap;
+  //std::map<G4String, G4HalfSolid*> fSolidMap;
 };
 
 #endif

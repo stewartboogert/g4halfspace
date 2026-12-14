@@ -1,9 +1,5 @@
 #include "G4FLUKALoader.hh"
 
-#include "G4HalfRRP.hh"
-#include "G4HalfConvexSolid.hh"
-#include "G4HalfSolid.hh"
-
 #include "G4FLUKAMessenger.hh"
 
 #include <algorithm>
@@ -596,13 +592,6 @@ G4FLUKALoader::Region G4FLUKALoader::GetRegion(const G4String& name) {
   }
 }
 
-G4HalfSolid* G4FLUKALoader::GetHalfSolid(const G4String& name) {
-  if (fSolidMap.find(name) != fSolidMap.end()) {
-    return fSolidMap[name];
-  }
-  return nullptr;
-}
-
 G4PVPlacement* G4FLUKALoader::GetPVPlacement(const G4String& name) {
   G4PVPlacement* pl; // TODO construct
   return pl;
@@ -642,10 +631,6 @@ void G4FLUKALoader::ConstructBodies() {
     else if (body.keyword == "BOX") {
     }
     else if (body.keyword == "RPP") {
-      auto b = new G4HalfRRP(body.params[0], body.params[1],
-                             body.params[2], body.params[3],
-                             body.params[4], body.params[5]);
-      fSurfaceMap[body.name] = b;
     }
     else if (body.keyword == "RAW") {
     }
@@ -689,20 +674,20 @@ void G4FLUKALoader::ConstructBodies() {
 
 void G4FLUKALoader::ConstructRegions() {
   for (const auto& region : fRegions) {
-    auto s = new G4HalfSolid();
+    //auto s = new G4HalfSolid();
     for (const auto& zone : region.zones) {
-      auto cs = new G4HalfConvexSolid();
+      //auto cs = new G4HalfConvexSolid();
       for (const auto& sao : zone.opAndBodies) {
         if (sao.first == operation::inside) {
-          cs->AddIntersectionSurface(fSurfaceMap[sao.second]);
+          //cs->AddIntersectionSurface(fSurfaceMap[sao.second]);
         }
         else if (sao.first == operation::outside) {
-          cs->AddSubtractionSurface(fSurfaceMap[sao.second]);
+          //cs->AddSubtractionSurface(fSurfaceMap[sao.second]);
         }
       }
-      s->AddConvexSolid(cs);
+      //s->AddConvexSolid(cs);
     }
-    fSolidMap[region.name] = s;
+    //fSolidMap[region.name] = s;
   }
 }
 
