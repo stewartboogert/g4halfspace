@@ -48,22 +48,13 @@ target_compile_options(g4halfspace_test PRIVATE -Werror)
 target_link_libraries(g4halfspace_test ${Geant4_LIBRARIES} g4halfspace)
 
 # Copy over test files
-set(TEST-INPUTS vis.mac 00_trans.txt 01_aarbox.txt 02_aarbox_od.txt 03_rbox.txt 04_rbox_od.txt
-                05_sphere.txt 06_cone.txt 07_cone_od.txt 08_ellipsoid.txt
-                09_ellipsoid_od.txt 10_wedge.txt 11_wedge_od.txt 12_arbitrary.txt
-                13_arbitrary_od.txt 14_plane.txt 15_xplane.txt 16_yplane.txt 17_zplane.txt
-                18_circularcylinder.txt 19_xacircularcylinder.txt 20_yacircularcylinder.txt
-                21_zacircularcylinder.txt 22_ellipticalcylinder.txt 23_xaellipticalcylinder.txt
-                24_yaellipticalcylinder.txt 25_zaellipticalcylinder.txt 26_quadric.txt
-                27_quadric_ellipsoid.txt 28_quadric_elliptic_paraboloid.txt
-                29_quadric_hyperbolic_paraboloid.txt
-                30_quadric_hyperboloid_onesheet.txt 31_quadric_hyperboloid_twosheet.txt
-                32_quadric_elliptic_cone.txt 33_quadric_elliptic_cylinder.txt
-                34_quadric_hyperbolic_cylinder.txt 35_quadric_parabolic_cylinder.txt)
+file(GLOB TEST-INPUTS ${PROJECT_SOURCE_DIR}/test-input/*)
+list(TRANSFORM TEST-INPUTS REPLACE "^.*/" "")
+
 foreach(_input ${TEST-INPUTS})
   configure_file(
           ${PROJECT_SOURCE_DIR}/test-input/${_input}
-          ${PROJECT_BINARY_DIR}/${_input}
+          ${PROJECT_BINARY_DIR}/test-input/${_input}
           COPYONLY
   )
 endforeach()
