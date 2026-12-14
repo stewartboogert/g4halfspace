@@ -1,14 +1,8 @@
 #include "G4HalfSpaceSolid.hh"
-#include "G4HalfSpaceZone.hh"
-#include "G4HalfSpacePlane.hh"
-#include "G4ThreeVector.hh"
+#include "G4HalfSpaceReader.hh"
 #include "G4FLUKALoader.hh"
 
-#include "G4BooleanSolid.hh"
-#include "G4GDMLParser.hh"
-#include "G4LogicalVolumeStore.hh"
 #include "G4RunManagerFactory.hh"
-#include "G4TransportationManager.hh"
 #include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
@@ -18,11 +12,6 @@
 #include "FTFP_BERT.hh"
 #include "ActionInitialization.hh"
 #include "DetectorConstruction.hh"
-#include "PrimaryGeneratorAction.hh"
-
-#include "G4HalfSpaceReader.hh"
-
-#include <vector>
 
 int main(int argc, char** argv)
 {
@@ -31,7 +20,7 @@ int main(int argc, char** argv)
   G4HalfSpaceSolid *solid = nullptr;
 
   if(argc == 1 || argc > 4) {
-    std::cout << "./g4halfspace filename region_number test_number" << std::endl;
+    std::cout << "./g4halfspace filename region_number" << std::endl;
     exit(1);
   }
 
