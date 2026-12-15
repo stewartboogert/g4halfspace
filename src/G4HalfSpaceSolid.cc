@@ -99,9 +99,6 @@ EInside G4HalfSpaceSolid::Inside(const G4ThreeVector& p) const {
   G4HalfSpaceTestDataEntry *data = new G4HalfSpaceTestDataEntry();
   data->_type = G4HalfSpaceTestDataEntry::Type::Inside;
   data->_position = p;
-  if(_test != nullptr) {
-    _test->add_data(data);
-  }
 
   if (implicitFunction < -kCarTolerance/2.0) {
     data->_inside = kInside;
@@ -121,9 +118,6 @@ G4ThreeVector G4HalfSpaceSolid::SurfaceNormal(const G4ThreeVector& p) const {
   G4HalfSpaceTestDataEntry *data = new G4HalfSpaceTestDataEntry();
   data->_type = G4HalfSpaceTestDataEntry::Type::Normal;
   data->_position = p;
-  if(_test != nullptr) {
-    _test->add_data(data);
-  }
   data->_normal = Normal(p,1e-5);
 
   return Normal(p,1e-5);

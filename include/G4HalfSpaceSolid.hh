@@ -49,5 +49,4 @@ public:
 protected:
   std::vector<G4HalfSpaceZone*> _zones;
 
-  G4HalfSpaceTest *_test = nullptr;
 };
