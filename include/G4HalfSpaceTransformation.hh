@@ -60,6 +60,7 @@ public:
     _r.set(x,y,z);
 
   }
+
   G4HalfSpaceTransformation(const G4ThreeVector &v) {
 
     G4RotationMatrix rmatrix;
@@ -138,6 +139,22 @@ public:
     return _t;
   }
 
+  G4ThreeVector GetScale() {
+    return _s;
+  }
+
+  void SetRotation(G4ThreeVector &rot) {
+    _r = rot;
+  }
+
+  void SetTranslation(G4ThreeVector &trans) {
+    _t = trans;
+  }
+
+  void SetScale(G4ThreeVector scale) {
+    _s = scale;
+  }
+
   G4AffineTransform GetAffineTransform() {
     auto rmat = GetRotationMatrix();
     return G4AffineTransform(rmat, _t);
@@ -154,12 +171,13 @@ public:
 
   std::string ToString() {
     std::stringstream ss;
-    ss << _t << " " << _r;
+    ss << _t << " " << _r << " " << _s;
 
     return ss.str();
   }
 
 private:
-  G4ThreeVector _t = G4ThreeVector();
-  G4ThreeVector _r = G4ThreeVector();
+  G4ThreeVector _t = G4ThreeVector(0,0,0); // translation
+  G4ThreeVector _r = G4ThreeVector(0,0,0); // rotation
+  G4ThreeVector _s = G4ThreeVector(1,1,1); // scale
 };
