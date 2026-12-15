@@ -52,6 +52,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
 
   std::cout << "DetectorConstruction::Construct" << _hss << std::endl;
 
+  if (_hss == nullptr) {
+      return physWorld;
+  }
+    
   auto logicHSS = new G4LogicalVolume(_hss,
                                       env_mat,
                                       "hss");

@@ -1,6 +1,9 @@
 #include "G4FLUKALoader.hh"
-
 #include "G4FLUKAMessenger.hh"
+
+
+#include "G4HalfSpaceSolid.hh"
+#include "G4HalfSpaceRBox.hh"
 
 #include <algorithm>
 #include <fstream>
@@ -9,6 +12,8 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+
+#include "G4HalfSpaceRBox.hh"
 
 
 namespace {
@@ -336,6 +341,11 @@ G4FLUKALoader::G4FLUKALoader() {
   messenger = new G4FLUKAMessenger(this);
 }
 
+G4FLUKALoader::G4FLUKALoader(const G4String& filename) {
+  messenger = new G4FLUKAMessenger(this);
+  Load(filename);
+}
+
 G4FLUKALoader::~G4FLUKALoader() {
   delete messenger;
 }
@@ -592,6 +602,13 @@ G4FLUKALoader::Region G4FLUKALoader::GetRegion(const G4String& name) {
   }
 }
 
+G4HalfSpaceSolid* G4FLUKALoader::GetSolid(const G4String& name) {
+  if (fSolidMap.find(name) != fSolidMap.end()) {
+    return fSolidMap[name];
+  }
+  return nullptr;
+}
+
 G4PVPlacement* G4FLUKALoader::GetPVPlacement(const G4String& name) {
   G4PVPlacement* pl; // TODO construct
   return pl;
@@ -631,6 +648,16 @@ void G4FLUKALoader::ConstructBodies() {
     else if (body.keyword == "BOX") {
     }
     else if (body.keyword == "RPP") {
+      auto xmin = body.params[0]*10;
+      auto xmax = body.params[1]*10;
+      auto ymin = body.params[2]*10;
+      auto ymax = body.params[3]*10;
+      auto zmin = body.params[4]*10;
+      auto zmax = body.params[5]*10;
+      auto solid = new G4HalfSpaceRBox(G4ThreeVector((xmax-xmin)/2, (ymax-ymin)/2, (zmax-zmin)/2),
+                                         G4ThreeVector((xmax+xmin)/2, (ymax+ymin)/2, (zmax+zmin)/2),
+                                         G4ThreeVector(0,0,0));
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "RAW") {
     }
@@ -674,20 +701,20 @@ void G4FLUKALoader::ConstructBodies() {
 
 void G4FLUKALoader::ConstructRegions() {
   for (const auto& region : fRegions) {
-    //auto s = new G4HalfSolid();
+    auto s = new G4HalfSpaceSolid();
     for (const auto& zone : region.zones) {
-      //auto cs = new G4HalfConvexSolid();
+      auto z = new G4HalfSpaceZone();
       for (const auto& sao : zone.opAndBodies) {
         if (sao.first == operation::inside) {
-          //cs->AddIntersectionSurface(fSurfaceMap[sao.second]);
+          z->AddIntersection(fSurfaceMap[sao.second]);
         }
         else if (sao.first == operation::outside) {
-          //cs->AddSubtractionSurface(fSurfaceMap[sao.second]);
+          z->AddSubtraction(fSurfaceMap[sao.second]);
         }
       }
-      //s->AddConvexSolid(cs);
+      s->AddZone(z);
     }
-    //fSolidMap[region.name] = s;
+    fSolidMap[region.name] = s;
   }
 }
 

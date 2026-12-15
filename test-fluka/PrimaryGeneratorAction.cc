@@ -44,9 +44,9 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   G4ThreeVector v(0, 0, 1);
   fParticleGun->SetParticlePosition(
-    G4ThreeVector(1100 * (G4UniformRand() - 0.5) * mm,
-                  1100 * (G4UniformRand() - 0.5) * mm,
-                  -1100 * mm));
+    G4ThreeVector(2000 * (G4UniformRand() - 0.5) * mm,
+                  2000 * (G4UniformRand() - 0.5) * mm,
+                  -2000 * mm));
   v = v / v.mag();
   fParticleGun->SetParticleMomentumDirection(v);
   fParticleGun->GeneratePrimaryVertex(anEvent);

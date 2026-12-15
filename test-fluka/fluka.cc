@@ -30,12 +30,11 @@ int main(int argc, char** argv)
   }
 
   // Halfspace file
-  G4FLUKALoader loader;
-  loader.Load(file_name);
+  G4FLUKALoader loader(file_name);
 
   if (argc >= 3) {
     auto fluka_region = argv[2];
-    //auto solid = loader.Get(fluka_region);
+    solid = loader.GetSolid(fluka_region);
   }
 
   // Check solid
