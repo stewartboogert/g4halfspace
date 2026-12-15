@@ -98,14 +98,14 @@ public:
     G4double WhatAsDouble(std::size_t index) const;
     void Print() const;
 
-    std::vector<G4String> fTransformStack;
+    G4String fTransform;
   };
 
   struct Body {
     G4String keyword;
     G4String name; // TODO get better name
     std::vector<G4double> params;
-    std::vector<G4String> transform;
+    G4String transform;
 
     void Parse(std::string &, std::istringstream &,
                bool free, bool high_precision);
@@ -230,7 +230,7 @@ private:
   std::vector<Region> fRegions;
   std::map<G4String, Region> fRegionMap;
   std::map<G4String, std::vector<Rot_defi>> fRotdefiMap;
-  std::vector<G4String> fTransformStack;
+  G4String fTransform;
 
   std::map<G4String, G4AffineTransform*> fTransformMap;
   std::map<G4String, G4VHalfSpace*> fSurfaceMap;

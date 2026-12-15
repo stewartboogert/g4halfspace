@@ -240,8 +240,8 @@ void G4FLUKALoader::Rot_defi::fromCard(const Card &c) {
   auto j =-1;
 
   if (what1 > 0 && what1 <= 100) { // i = what0, j =0
-    i = what1;
-    j = 0;
+    i = 0;
+    j = (int)(what1/100);
   }
   else if (what1 > 100 && what1 <=1000) { // what0 = i + j * 100
     i = what1 % 100;
@@ -263,9 +263,9 @@ void G4FLUKALoader::Rot_defi::fromCard(const Card &c) {
   // set variables
   polar = whatAsDouble(c.what[1]);
   azimuthal = whatAsDouble(c.what[2]);
-  x = whatAsDouble(c.what[3]);
-  y = whatAsDouble(c.what[4]);
-  z = whatAsDouble(c.what[5]);
+  x = whatAsDouble(c.what[3])*10;
+  y = whatAsDouble(c.what[4])*10;
+  z = whatAsDouble(c.what[5])*10;
 
   // set name
   name = c.sDum;
@@ -277,17 +277,22 @@ void G4FLUKALoader::Rot_defi::toGeant4RotationAndTranslation(G4RotationMatrix &r
   auto t = G4ThreeVector(x, y, z);
   auto r = G4RotationMatrix();
 
+  G4cout << "toGeant4RotationAndTranslation" << std::endl;
+
   if (eAxis == axis::xaxis) {
-    r.rotateX(azimuthal);
-    r.rotateZ(polar);
+    G4cout << "xaxis" << std::endl;
+    r.rotateX(-azimuthal/180.*M_PI);
+    r.rotateZ(polar/180.*M_PI);
   }
   else if (eAxis == axis::yaxis) {
-    r.rotateY(azimuthal);
-    r.rotateX(polar);
+    G4cout << "yaxis" << std::endl;
+    r.rotateY(-azimuthal/180*M_PI);
+    r.rotateX(polar/180*M_PI);
   }
   else if (eAxis == axis::zaxis) {
-    r.rotateZ(azimuthal);
-    r.rotateY(polar);
+    G4cout << "zaxis" << std::endl;
+    r.rotateZ(-azimuthal/180*M_PI);
+    r.rotateY(polar/180*M_PI);
   }
 
   t = r * t;
@@ -398,7 +403,7 @@ void G4FLUKALoader::LoadText(const G4String& text)
   fFileInfo = FileInfo();
   fCards.clear();
   fRegions.clear();
-  fTransformStack.clear();
+  fTransform = "";
 
   std::string title;
   bool free = true;
@@ -517,7 +522,7 @@ void G4FLUKALoader::LoadText(const G4String& text)
     else if (token == "REC") {
       auto b = Body();
       b.Parse(line, input, free, high_precision);
-      b.transform = fTransformStack;
+      b.transform = fTransform;
       fBodies.emplace_back(b);
       fBodyMap[b.name] = b;
       fFileInfo.nREC++;
@@ -525,7 +530,7 @@ void G4FLUKALoader::LoadText(const G4String& text)
     else if (token == "RCC") {
       auto b = Body();
       b.Parse(line, input, free, high_precision);
-      b.transform = fTransformStack;
+      b.transform = fTransform;
       fBodies.emplace_back(b);
       fBodyMap[b.name] = b;
       fFileInfo.nRCC++;
@@ -533,7 +538,7 @@ void G4FLUKALoader::LoadText(const G4String& text)
     else if (token == "RPP") {
       auto b = Body();
       b.Parse(line, input, free, high_precision);
-      b.transform = fTransformStack;
+      b.transform = fTransform;
       fBodies.emplace_back(b);
       fBodyMap[b.name] = b;
       fFileInfo.nRPP++;
@@ -541,16 +546,16 @@ void G4FLUKALoader::LoadText(const G4String& text)
     else if (token == "TRC") {
       auto b = Body();
       b.Parse(line, input, free, high_precision);
-      b.transform = fTransformStack;
+      b.transform = fTransform;
       fBodies.emplace_back(b);
       fBodyMap[b.name] = b;
       fFileInfo.nTRC++;
     }
     else if (token == "$start_transform") {
-      fTransformStack.emplace_back(split(line,' ')[1]);
+      fTransform = split(line,' ')[1];
     }
     else if (token == "$end_transform") {
-      fTransformStack.pop_back();
+      fTransform = "";
     }
     else { // Must be a region
       auto r = Region();
@@ -689,7 +694,12 @@ void G4FLUKALoader::ConstructBodies() {
       auto solid = new G4HalfSpaceRBox(G4ThreeVector((xmax-xmin)/2, (ymax-ymin)/2, (zmax-zmin)/2),
                                          G4ThreeVector((xmax+xmin)/2, (ymax+ymin)/2, (zmax+zmin)/2),
                                          G4ThreeVector(0,0,0));
-      // solid->Transform(fTransformMap[body.transform]);
+      if (body.transform != "") {
+        G4cout << body.transform << G4endl;
+        G4cout << *fTransformMap[body.transform] << G4endl;
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
       fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "RAW") {
