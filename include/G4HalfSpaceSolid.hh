@@ -45,7 +45,6 @@ public:
   virtual void DescribeYourselfTo (G4VGraphicsScene& scene) const override;
   virtual G4ThreeVector GetPointOnSurface() const override;
 
-  void AddTestInstrument(G4HalfSpaceTest *test);
 protected:
   std::vector<G4HalfSpaceZone*> _zones;
 

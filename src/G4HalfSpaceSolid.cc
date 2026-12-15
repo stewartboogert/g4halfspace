@@ -129,9 +129,6 @@ G4double G4HalfSpaceSolid::DistanceToIn(const G4ThreeVector& p,
   data->_type = G4HalfSpaceTestDataEntry::Type::DistanceToInDir;
   data->_position = p;
   data->_direction = v;
-  if(_test != nullptr) {
-    _test->add_data(data);
-  }
 
   G4ThreeVector i2;
 
@@ -182,10 +179,6 @@ G4double G4HalfSpaceSolid::DistanceToIn(const G4ThreeVector& p) const {
   G4HalfSpaceTestDataEntry *data = new G4HalfSpaceTestDataEntry();
   data->_type = G4HalfSpaceTestDataEntry::Type::DistanceToIn;
   data->_position = p;
-  if(_test != nullptr) {
-    _test->add_data(data);
-  }
-
   data->_distance = 0;
   return 0;
 
@@ -211,9 +204,6 @@ G4double G4HalfSpaceSolid::DistanceToOut(const G4ThreeVector& p,
   data->_type = G4HalfSpaceTestDataEntry::Type::DistanceToOutDir;
   data->_position = p;
   data->_direction = v;
-  if(_test != nullptr) {
-    _test->add_data(data);
-  }
 
   if(Inside(p) == EInside::kOutside) {
     data->_distance = 0;
@@ -264,10 +254,6 @@ G4double G4HalfSpaceSolid::DistanceToOut(const G4ThreeVector& p) const {
   G4HalfSpaceTestDataEntry *data = new G4HalfSpaceTestDataEntry();
   data->_type = G4HalfSpaceTestDataEntry::Type::DistanceToOut;
   data->_position = p;
-  if(_test != nullptr) {
-    _test->add_data(data);
-  }
-
   data->_distance = 0;
   return 0;
 
@@ -309,8 +295,4 @@ G4ThreeVector G4HalfSpaceSolid::GetPointOnSurface() const {
   data->_position = pointOnSurface;
 
   return pointOnSurface;
-}
-
-void G4HalfSpaceSolid::AddTestInstrument(G4HalfSpaceTest *test) {
-  _test = test;
 }
