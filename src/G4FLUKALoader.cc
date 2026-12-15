@@ -271,6 +271,31 @@ void G4FLUKALoader::Rot_defi::fromCard(const Card &c) {
   name = c.sDum;
 }
 
+void G4FLUKALoader::Rot_defi::toGeant4RotationAndTranslation(G4RotationMatrix &rotation,
+                                                             G4ThreeVector &translation) {
+
+  auto t = G4ThreeVector(x, y, z);
+  auto r = G4RotationMatrix();
+
+  if (eAxis == axis::xaxis) {
+    r.rotateX(azimuthal);
+    r.rotateZ(polar);
+  }
+  else if (eAxis == axis::yaxis) {
+    r.rotateY(azimuthal);
+    r.rotateX(polar);
+  }
+  else if (eAxis == axis::zaxis) {
+    r.rotateZ(azimuthal);
+    r.rotateY(polar);
+  }
+
+  t = r * t;
+
+  rotation = r * rotation;
+  translation = t + translation;
+}
+
 void G4FLUKALoader::Rot_defi::Print() {
   G4cout << name << " " << index << " " << eAxis << " "
          << polar << " " << azimuthal << " " << x << " "
@@ -635,8 +660,15 @@ void G4FLUKALoader::ConstructTransformations() {
   }
 
   // build transformation map
+  G4RotationMatrix rotation;
+  G4ThreeVector translation;
   for (auto rm : fRotdefiMap) {
+    for (auto it = rm.second.begin(); it != rm.second.end(); ++it) {
+      (*it).toGeant4RotationAndTranslation(rotation, translation);
+    }
+    fTransformMap[rm.first] = new G4AffineTransform(rotation, translation);
   }
+
 }
 
 void G4FLUKALoader::ConstructBodies() {
@@ -657,6 +689,7 @@ void G4FLUKALoader::ConstructBodies() {
       auto solid = new G4HalfSpaceRBox(G4ThreeVector((xmax-xmin)/2, (ymax-ymin)/2, (zmax-zmin)/2),
                                          G4ThreeVector((xmax+xmin)/2, (ymax+ymin)/2, (zmax+zmin)/2),
                                          G4ThreeVector(0,0,0));
+      // solid->Transform(fTransformMap[body.transform]);
       fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "RAW") {

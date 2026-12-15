@@ -130,6 +130,8 @@ public:
     G4double scale = 1;
 
     void fromCard(const Card &c);
+    void toGeant4RotationAndTranslation(G4RotationMatrix &r,
+                                        G4ThreeVector &translation);
     void Print();
   };
 
