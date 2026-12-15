@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="g4fluka_test_01_rpp" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="../test-input/fluka_01_rpp_free.inp REG2" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="geant4halfspace" TARGET_NAME="g4fluka_test" CONFIG_NAME="Release" RUN_TARGET_PROJECT_NAME="geant4halfspace" RUN_TARGET_NAME="g4fluka_test">
+    <method v="2">
+      <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>
