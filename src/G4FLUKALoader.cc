@@ -5,6 +5,7 @@
 #include "G4HalfSpaceSolid.hh"
 #include "G4HalfSpaceRBox.hh"
 #include "G4HalfSpaceCircularCylinder.hh"
+#include "G4HalfSpaceEllipticCylinder.hh"
 
 #include <algorithm>
 #include <fstream>
@@ -728,6 +729,32 @@ void G4FLUKALoader::ConstructBodies() {
       fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "REC") {
+      auto vx = body.params[0]*10;
+      auto vy = body.params[1]*10;
+      auto vz = body.params[2]*10;
+
+      auto hx = body.params[3]*10;
+      auto hy = body.params[4]*10;
+      auto hz = body.params[5]*10;
+
+      auto r1x = body.params[6]*10;
+      auto r1y = body.params[7]*10;
+      auto r1z = body.params[8]*10;
+
+      auto r2x = body.params[9]*10;
+      auto r2y = body.params[10]*10;
+      auto r2z = body.params[11]*10;
+
+      auto solid = new G4HalfSpaceEllipticCylinder(G4ThreeVector(vx,vy,vz),
+                                                   G4ThreeVector(hx,hy,hz),
+                                                   G4ThreeVector(r1x,r1y,r1z),
+                                                   G4ThreeVector(r2x,r2y,r2z));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "XCC") {
     }
@@ -752,7 +779,6 @@ void G4FLUKALoader::ConstructBodies() {
     else if (body.keyword == "QUA") {
     }
   }
-
 }
 
 void G4FLUKALoader::ConstructRegions() {
