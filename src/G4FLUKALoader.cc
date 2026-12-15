@@ -282,17 +282,17 @@ void G4FLUKALoader::Rot_defi::toGeant4RotationAndTranslation(G4RotationMatrix &r
   if (eAxis == axis::xaxis) {
     G4cout << "xaxis" << std::endl;
     r.rotateX(-azimuthal/180.*M_PI);
-    r.rotateZ(polar/180.*M_PI);
+    r.rotateZ(-polar/180.*M_PI);
   }
   else if (eAxis == axis::yaxis) {
     G4cout << "yaxis" << std::endl;
     r.rotateY(-azimuthal/180*M_PI);
-    r.rotateX(polar/180*M_PI);
+    r.rotateX(-polar/180*M_PI);
   }
   else if (eAxis == axis::zaxis) {
     G4cout << "zaxis" << std::endl;
     r.rotateZ(-azimuthal/180*M_PI);
-    r.rotateY(polar/180*M_PI);
+    r.rotateY(-polar/180*M_PI);
   }
 
   t = r * t;
