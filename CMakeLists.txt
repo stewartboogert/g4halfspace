@@ -47,6 +47,12 @@ add_executable(g4halfspace_test ${HalfSpaceTestSources} ${HalfSpaceTestHeaders})
 target_compile_options(g4halfspace_test PRIVATE -Werror)
 target_link_libraries(g4halfspace_test ${Geant4_LIBRARIES} g4halfspace)
 
+file(GLOB FlukaTestSources ${PROJECT_SOURCE_DIR}/test-fluka/*cc)
+file(GLOB FlukaTestHeaders ${PROJECT_SOURCE_DIR}/test-fluka/*hh)
+add_executable(g4fluka_test ${FlukaTestSources} ${FlukaTestHeaders})
+target_compile_options(g4fluka_test PRIVATE -Werror)
+target_link_libraries(g4fluka_test ${Geant4_LIBRARIES} g4halfspace)
+
 # Copy over test files
 file(GLOB TEST-INPUTS ${PROJECT_SOURCE_DIR}/test-input/*)
 list(TRANSFORM TEST-INPUTS REPLACE "^.*/" "")
