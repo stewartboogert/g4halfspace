@@ -10,7 +10,7 @@ public:
   G4HalfSpaceSphere(G4ThreeVector centre, G4double radius);
   ~G4HalfSpaceSphere();
 
-  virtual G4double Sdf(const G4ThreeVector&p) const override;
+  virtual G4double ImplicitFunction(const G4ThreeVector&p) const override;
   std::vector<G4ThreeVector> Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const override;
 
   virtual void Translate(const G4ThreeVector& t) override;

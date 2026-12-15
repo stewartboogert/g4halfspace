@@ -37,8 +37,8 @@ G4HalfSpaceCircularCylinder::G4HalfSpaceCircularCylinder(const G4ThreeVector &v,
 G4HalfSpaceCircularCylinder::~G4HalfSpaceCircularCylinder() {
 }
 
-G4double G4HalfSpaceCircularCylinder::Sdf(const G4ThreeVector&p) const {
-  return _hsZone.Sdf(p);
+G4double G4HalfSpaceCircularCylinder::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone.ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceCircularCylinder::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {

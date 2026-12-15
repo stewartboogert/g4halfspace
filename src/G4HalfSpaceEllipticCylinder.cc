@@ -37,8 +37,8 @@ G4HalfSpaceEllipticCylinder::G4HalfSpaceEllipticCylinder(const G4ThreeVector& v,
 
 G4HalfSpaceEllipticCylinder::~G4HalfSpaceEllipticCylinder() {}
 
-G4double G4HalfSpaceEllipticCylinder::Sdf(const G4ThreeVector&p) const {
-  return _hsZone.Sdf(p);
+G4double G4HalfSpaceEllipticCylinder::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone.ImplicitFunction(p);
 }
 std::vector<G4ThreeVector> G4HalfSpaceEllipticCylinder::Intersection(const G4ThreeVector& p, const G4ThreeVector &v) const {
   auto intersections = _hsZone.Intersection(p,v);

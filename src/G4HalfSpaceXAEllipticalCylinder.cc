@@ -17,14 +17,14 @@ G4HalfSpaceXAEllipticalCylinder::G4HalfSpaceXAEllipticalCylinder(G4double y,
 
 G4HalfSpaceXAEllipticalCylinder::~G4HalfSpaceXAEllipticalCylinder() {}
 
-G4double G4HalfSpaceXAEllipticalCylinder::Sdf(const G4ThreeVector&p) const {
+G4double G4HalfSpaceXAEllipticalCylinder::ImplicitFunction(const G4ThreeVector&p) const {
 
   auto x = p.x();
   auto y = p.y();
   auto z = p.z();
 
-  auto sdf = pow(y-_y0,2)/pow(_r1,2) + pow(z-_z0,2)/pow(_r2,2) - 1;
-  return sdf;
+  auto implicitFunction = pow(y-_y0,2)/pow(_r1,2) + pow(z-_z0,2)/pow(_r2,2) - 1;
+  return implicitFunction;
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceXAEllipticalCylinder::Intersection(const G4ThreeVector& p, const G4ThreeVector &d) const {

@@ -14,7 +14,7 @@ G4SurfaceMeshCGAL* make_mesh(G4HalfSpaceQuadric &quadric, double sphere_size) {
 
   std::function<FT_GT(Point_3_GT)> surface_function = [&quadric](Point_3_GT p){
     G4ThreeVector g4_p(p.x(), p.y(), p.z());
-    return quadric.Sdf(g4_p);
+    return quadric.ImplicitFunction(g4_p);
   };
 
   // defining the surface
@@ -41,7 +41,7 @@ G4SurfaceMeshCGAL* make_mesh(G4HalfSpaceQuadric &quadric, double sphere_size) {
 
   auto displaced = vertex + 3*normal;
 
-  auto sgn = quadric.Sdf(G4ThreeVector(CGAL::to_double(displaced.x()),
+  auto sgn = quadric.ImplicitFunction(G4ThreeVector(CGAL::to_double(displaced.x()),
                                        CGAL::to_double(displaced.y()),
                                        CGAL::to_double(displaced.z())));
 

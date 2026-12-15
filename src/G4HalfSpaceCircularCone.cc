@@ -81,8 +81,8 @@ void G4HalfSpaceCircularCone::ComputeSurfaces(){
 G4HalfSpaceCircularCone::~G4HalfSpaceCircularCone() {
 }
 
-G4double G4HalfSpaceCircularCone::Sdf(const G4ThreeVector&p) const {
-  return _hsZone.Sdf(p);
+G4double G4HalfSpaceCircularCone::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone.ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceCircularCone::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {

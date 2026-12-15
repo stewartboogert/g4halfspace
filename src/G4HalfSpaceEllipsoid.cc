@@ -59,8 +59,8 @@ void G4HalfSpaceEllipsoid::ComputeSurfaces() {
   _hsZone.AddIntersection(q);
 }
 
-G4double G4HalfSpaceEllipsoid::Sdf(const G4ThreeVector&p) const {
-  return _hsZone.Sdf(p);
+G4double G4HalfSpaceEllipsoid::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone.ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceEllipsoid::Intersection(const G4ThreeVector& p, const G4ThreeVector &v) const {

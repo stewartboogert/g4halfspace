@@ -114,8 +114,8 @@ void G4HalfSpaceArbitrary::ComputePlanes() {
 G4HalfSpaceArbitrary::~G4HalfSpaceArbitrary() {
 }
 
-G4double G4HalfSpaceArbitrary::Sdf(const G4ThreeVector&p) const {
-  return _hsZone.Sdf(p);
+G4double G4HalfSpaceArbitrary::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone.ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceArbitrary::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {

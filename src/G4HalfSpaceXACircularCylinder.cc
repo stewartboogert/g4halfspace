@@ -15,7 +15,7 @@ G4HalfSpaceXACircularCylinder::G4HalfSpaceXACircularCylinder(G4double y,
 
 G4HalfSpaceXACircularCylinder::~G4HalfSpaceXACircularCylinder() {}
 
-G4double G4HalfSpaceXACircularCylinder::Sdf(const G4ThreeVector&p) const {
+G4double G4HalfSpaceXACircularCylinder::ImplicitFunction(const G4ThreeVector&p) const {
   return sqrt(pow(p.y() - _y0,2) + pow(p.z() - _z0,2)) - _r;
 }
 

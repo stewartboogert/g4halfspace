@@ -94,8 +94,8 @@ G4HalfSpaceRBox::~G4HalfSpaceRBox() {
   delete _hsZone;
 }
 
-G4double G4HalfSpaceRBox::Sdf(const G4ThreeVector&p) const {
-  return _hsZone->Sdf(p);
+G4double G4HalfSpaceRBox::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone->ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceRBox::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {

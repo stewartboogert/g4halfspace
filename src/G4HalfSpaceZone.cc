@@ -14,23 +14,23 @@ void G4HalfSpaceZone::AddSubtraction(G4VHalfSpace *hs) {
   _half_spaces.push_back(std::make_pair(subtraction, hs));
 };
 
-G4double G4HalfSpaceZone::Sdf(const G4ThreeVector &p) const {
+G4double G4HalfSpaceZone::ImplicitFunction(const G4ThreeVector &p) const {
 
-  G4double sdf = -DBL_MAX;
+  G4double implicitFunction = -DBL_MAX;
   for(auto op : _half_spaces) {
 
     G4double d;
 
     if (op.first == intersection) {
-      d = op.second->Sdf(p);
-      sdf = std::max(d, sdf);
+      d = op.second->ImplicitFunction(p);
+      implicitFunction = std::max(d, implicitFunction);
     }
     else {
-      d = op.second->Sdf(p);
-      sdf = std::max(-d, sdf);
+      d = op.second->ImplicitFunction(p);
+      implicitFunction = std::max(-d, implicitFunction);
     }
   }
-  return sdf;
+  return implicitFunction;
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceZone::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {
@@ -48,8 +48,8 @@ std::vector<G4ThreeVector> G4HalfSpaceZone::Intersection(const G4ThreeVector& p,
   // test intersections
   std::vector<G4ThreeVector> inter;
   for(auto i : trialInter) {
-    auto sdf = Sdf(i);
-    if(fabs(sdf)< 1e-9) {
+    auto implicitFunction = ImplicitFunction(i);
+    if(fabs(implicitFunction)< 1e-9) {
       inter.push_back(i);
     }
   }

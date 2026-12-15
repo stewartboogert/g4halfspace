@@ -12,7 +12,7 @@ _centre(centre), _r(radius) {}
 
 G4HalfSpaceSphere::~G4HalfSpaceSphere() {}
 
-G4double G4HalfSpaceSphere::Sdf(const G4ThreeVector&p) const {
+G4double G4HalfSpaceSphere::ImplicitFunction(const G4ThreeVector&p) const {
   return (p - _centre).mag() - _r;
 }
 

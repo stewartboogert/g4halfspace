@@ -89,8 +89,8 @@ G4HalfSpaceWedge::~G4HalfSpaceWedge() {
   delete _hsZone;
 }
 
-G4double G4HalfSpaceWedge::Sdf(const G4ThreeVector&p) const {
-  return _hsZone->Sdf(p);
+G4double G4HalfSpaceWedge::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone->ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceWedge::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {

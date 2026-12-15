@@ -13,7 +13,7 @@ public:
   void AddIntersection(G4VHalfSpace *hs);
   void AddSubtraction(G4VHalfSpace *hs);
 
-  virtual G4double Sdf(const G4ThreeVector &p) const override;
+  virtual G4double ImplicitFunction(const G4ThreeVector &p) const override;
   virtual std::vector<G4ThreeVector> Intersection(const G4ThreeVector& p, const G4ThreeVector &d) const override;
 
   virtual void Translate(const G4ThreeVector& t) override;

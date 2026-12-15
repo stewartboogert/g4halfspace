@@ -34,7 +34,7 @@ G4HalfSpacePlane::G4HalfSpacePlane(G4double a, G4double b, G4double c, G4double 
 
 G4HalfSpacePlane::~G4HalfSpacePlane() {};
 
-G4double G4HalfSpacePlane::Sdf(const G4ThreeVector &p) const {
+G4double G4HalfSpacePlane::ImplicitFunction(const G4ThreeVector &p) const {
   G4double dist = (p - _p0).dot(_n);
   return dist;
 }

@@ -6,11 +6,11 @@ G4VHalfSpace::G4VHalfSpace() {}
 G4VHalfSpace::~G4VHalfSpace() {}
 
 EInside G4VHalfSpace::Inside(const G4ThreeVector &p) const {
-  auto sdf = Sdf(p);
-  if (sdf > 1e-9) {
+  auto implicitFunction = ImplicitFunction(p);
+  if (implicitFunction > 1e-9) {
     return EInside::kOutside;
   }
-  else if(sdf < -1e-9) {
+  else if(implicitFunction < -1e-9) {
     return EInside::kInside;
   }
   else {
@@ -19,9 +19,9 @@ EInside G4VHalfSpace::Inside(const G4ThreeVector &p) const {
 }
 
 G4ThreeVector G4VHalfSpace::Normal(const G4ThreeVector& p, G4double d) const {
-  G4ThreeVector n = G4ThreeVector(Sdf(p+G4ThreeVector(d,0,0))-Sdf(p-G4ThreeVector(d,0,0)),
-                                  Sdf(p+G4ThreeVector(0,d,0))-Sdf(p-G4ThreeVector(0,d,0)),
-                                  Sdf(p+G4ThreeVector(0,0,d))-Sdf(p-G4ThreeVector(0,0,d)));
+  G4ThreeVector n = G4ThreeVector(ImplicitFunction(p+G4ThreeVector(d,0,0))-ImplicitFunction(p-G4ThreeVector(d,0,0)),
+                                  ImplicitFunction(p+G4ThreeVector(0,d,0))-ImplicitFunction(p-G4ThreeVector(0,d,0)),
+                                  ImplicitFunction(p+G4ThreeVector(0,0,d))-ImplicitFunction(p-G4ThreeVector(0,0,d)));
   n = n/n.mag();
 
   return n;

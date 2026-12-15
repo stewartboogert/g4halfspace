@@ -8,14 +8,14 @@ G4HalfSpaceSolid::G4HalfSpaceSolid(const G4String &nameIn) : G4VSolid(nameIn) {}
 
 G4HalfSpaceSolid::~G4HalfSpaceSolid() {};
 
-G4double G4HalfSpaceSolid::Sdf(const G4ThreeVector &p) const {
-  G4double sdf = kInfinity;
+G4double G4HalfSpaceSolid::ImplicitFunction(const G4ThreeVector &p) const {
+  G4double implicitFunction = kInfinity;
   for(auto z : _zones) {
-    auto d = z->Sdf(p);
-    sdf = std::min(d,sdf);
+    auto d = z->ImplicitFunction(p);
+    implicitFunction = std::min(d,implicitFunction);
   }
 
-  return sdf;
+  return implicitFunction;
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceSolid::Intersection(const G4ThreeVector& p, const G4ThreeVector &v) const {
@@ -31,7 +31,7 @@ std::vector<G4ThreeVector> G4HalfSpaceSolid::Intersection(const G4ThreeVector& p
   // test intersections
   std::vector<G4ThreeVector> inter;
   for(auto i : trialInter) {
-    auto sdf = Sdf(i);
+    auto sdf = ImplicitFunction(i);
     if(fabs(sdf)< 1e-9) {
       inter.push_back(i);
     }
@@ -94,7 +94,7 @@ G4bool G4HalfSpaceSolid::CalculateExtent(const EAxis pAxis,
 
 EInside G4HalfSpaceSolid::Inside(const G4ThreeVector& p) const {
 
-  G4double sdf = Sdf(p);
+  G4double implicitFunction = ImplicitFunction(p);
 
   G4HalfSpaceTestDataEntry *data = new G4HalfSpaceTestDataEntry();
   data->_type = G4HalfSpaceTestDataEntry::Type::Inside;
@@ -103,11 +103,11 @@ EInside G4HalfSpaceSolid::Inside(const G4ThreeVector& p) const {
     _test->add_data(data);
   }
 
-  if (sdf < -kCarTolerance/2.0) {
+  if (implicitFunction < -kCarTolerance/2.0) {
     data->_inside = kInside;
     return kInside;
   }
-  else if (fabs(sdf) < kCarTolerance/2.0) {
+  else if (fabs(implicitFunction) < kCarTolerance/2.0) {
     data->_inside = kSurface;
     return kSurface;
   }
@@ -157,8 +157,8 @@ G4double G4HalfSpaceSolid::DistanceToIn(const G4ThreeVector& p,
   // test intersections
   std::vector<G4ThreeVector> inter;
   for (auto i: trialInter) {
-    auto sdf = Sdf(i);
-    if (fabs(sdf) < 1e-9) {
+    auto implicitFunction = ImplicitFunction(i);
+    if (fabs(implicitFunction) < 1e-9) {
       inter.push_back(i);
     }
   }
@@ -195,7 +195,7 @@ G4double G4HalfSpaceSolid::DistanceToIn(const G4ThreeVector& p) const {
   data->_distance = 0;
   return 0;
 
-  G4double distToIn = Sdf(p);
+  G4double distToIn = ImplicitFunction(p);
 
   if(distToIn >= 0 ) {
     data->_distance = distToIn;
@@ -239,8 +239,8 @@ G4double G4HalfSpaceSolid::DistanceToOut(const G4ThreeVector& p,
   // test intersections
   std::vector<G4ThreeVector> inter;
   for(auto i : trialInter) {
-    auto sdf = Sdf(i);
-    if(fabs(sdf)< 1e-9) {
+    auto implicitFunction = ImplicitFunction(i);
+    if(fabs(implicitFunction)< 1e-9) {
       inter.push_back(i);
     }
   }
@@ -277,7 +277,7 @@ G4double G4HalfSpaceSolid::DistanceToOut(const G4ThreeVector& p) const {
   data->_distance = 0;
   return 0;
 
-  G4double distToOut= Sdf(p);
+  G4double distToOut= ImplicitFunction(p);
 
   if(distToOut < 0 ) {
     data->_distance = fabs(distToOut);

@@ -35,7 +35,7 @@ G4HalfSpaceQuadric::G4HalfSpaceQuadric(CLHEP::HepMatrix &q,
 G4HalfSpaceQuadric::G4HalfSpaceQuadric(const G4HalfSpaceQuadric &other) :
   _q(other._q), _p(other._p), _r(other._r) {}
 
-G4double G4HalfSpaceQuadric::Sdf(const G4ThreeVector&p) const {
+G4double G4HalfSpaceQuadric::ImplicitFunction(const G4ThreeVector&p) const {
 
   CLHEP::HepVector pv = CLHEP::HepVector(3);
   pv(1) = p.x();

@@ -35,8 +35,8 @@ G4HalfSpaceAARBox::G4HalfSpaceAARBox(const G4ThreeVector &d, const G4ThreeVector
 G4HalfSpaceAARBox::~G4HalfSpaceAARBox() {
 }
 
-G4double G4HalfSpaceAARBox::Sdf(const G4ThreeVector&p) const {
-  return _hsZone.Sdf(p);
+G4double G4HalfSpaceAARBox::ImplicitFunction(const G4ThreeVector&p) const {
+  return _hsZone.ImplicitFunction(p);
 }
 
 std::vector<G4ThreeVector> G4HalfSpaceAARBox::Intersection(const G4ThreeVector& p, const G4ThreeVector& v) const {

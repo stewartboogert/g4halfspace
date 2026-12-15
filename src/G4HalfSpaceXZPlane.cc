@@ -25,7 +25,7 @@ G4HalfSpaceXZPlane::G4HalfSpaceXZPlane(G4double y) : _y(y)
 
 G4HalfSpaceXZPlane::~G4HalfSpaceXZPlane() {};
 
-G4double G4HalfSpaceXZPlane::Sdf(const G4ThreeVector &p) const {
+G4double G4HalfSpaceXZPlane::ImplicitFunction(const G4ThreeVector &p) const {
   return p.y() - _y;
 }
 
