@@ -1,0 +1,65 @@
+# flair project file
+Version: 300
+Mode: fluka
+md5: e8fc1bb965ecf4397189cb5576d09c8d
+Input:
+FREE
+RPP body1 -1000 1000 -1000 1000 -1000 1000
+	@select=8
+RPP body2 -50 50 -50 50 -50 50
+	@select=9
+END
+REGION REG1
+	+body1 -body2
+REGION REG2
+	+body2
+END
+GEOEND
+ASSIGNMA , BLCKHOLE REG1
+ASSIGNMA , MAGNESIU REG2
+STOP
+EndInput
+
+Page: Flair
+
+# Run information
+Run: <default>
+End
+
+# Plots information
+Plot: Red
+	Type: Geometry
+	basisu: 0 0 1
+	basisv: 1 0 0
+	coord: Z-X
+	extends: 298.59839999999986 229.76263177570078
+	group: Geometry
+	layer: Lattice
+	origin: -33.123 0 26.6526
+End
+Plot: Green
+	Type: Geometry
+	basisu: 0.836516 0.0173377 0.547668
+	basisv: 0.224144 0.901221 -0.370891
+	extends: 1283.918464548863 987.937260883393
+	group: Geometry
+	layer: 3D
+	origin: -709.763 838.059 509.182
+End
+Plot: Blue
+	Type: Geometry
+	basisu: 0 0 1
+	coord: Z-Y
+	extends: 1283.9184645488633 987.9372608833933
+	group: Geometry
+	layer: Lattice
+	origin: 0 -33.601 24.9755
+End
+Plot: Magenta
+	Type: Geometry
+	coord: X-Y
+	extends: 1540.7021574586358 1185.524713060072
+	group: Geometry
+	layer: Lattice
+	origin: 678.776 -563.634 0
+End

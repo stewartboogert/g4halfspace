@@ -4,6 +4,7 @@
 
 #include "G4HalfSpaceSolid.hh"
 #include "G4HalfSpaceRBox.hh"
+#include "G4HalfSpaceCircularCylinder.hh"
 
 #include <algorithm>
 #include <fstream>
@@ -12,8 +13,6 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
-
-#include "G4HalfSpaceRBox.hh"
 
 
 namespace {
@@ -711,6 +710,22 @@ void G4FLUKALoader::ConstructBodies() {
     else if (body.keyword == "TRC") {
     }
     else if (body.keyword == "RCC") {
+      auto vx = body.params[0]*10;
+      auto vy = body.params[1]*10;
+      auto vz = body.params[2]*10;
+      auto hx = body.params[3]*10;
+      auto hy = body.params[4]*10;
+      auto hz = body.params[5]*10;
+      auto r = body.params[6]*10;
+
+      auto solid = new G4HalfSpaceCircularCylinder(G4ThreeVector(vx,vy,vz),
+                                                   G4ThreeVector(hx,hy,hz),
+                                                   r);
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "REC") {
     }
