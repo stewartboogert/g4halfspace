@@ -695,8 +695,6 @@ void G4FLUKALoader::ConstructBodies() {
                                          G4ThreeVector((xmax+xmin)/2, (ymax+ymin)/2, (zmax+zmin)/2),
                                          G4ThreeVector(0,0,0));
       if (body.transform != "") {
-        G4cout << body.transform << G4endl;
-        G4cout << *fTransformMap[body.transform] << G4endl;
         solid->Rotate(fTransformMap[body.transform]->NetRotation());
         solid->Translate(fTransformMap[body.transform]->NetTranslation());
       }
