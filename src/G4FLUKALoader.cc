@@ -3,8 +3,10 @@
 
 
 #include "G4HalfSpaceSolid.hh"
+#include "G4HalfSpacePlane.hh"
 #include "G4HalfSpaceRBox.hh"
 #include "G4HalfSpaceCircularCylinder.hh"
+#include "G4HalfSpaceCircularCone.hh"
 #include "G4HalfSpaceEllipticCylinder.hh"
 
 #include <algorithm>
@@ -277,20 +279,15 @@ void G4FLUKALoader::Rot_defi::toGeant4RotationAndTranslation(G4RotationMatrix &r
   auto t = G4ThreeVector(x, y, z);
   auto r = G4RotationMatrix();
 
-  G4cout << "toGeant4RotationAndTranslation" << std::endl;
-
   if (eAxis == axis::xaxis) {
-    G4cout << "xaxis" << std::endl;
     r.rotateX(-azimuthal/180.*M_PI);
     r.rotateZ(-polar/180.*M_PI);
   }
   else if (eAxis == axis::yaxis) {
-    G4cout << "yaxis" << std::endl;
     r.rotateY(-azimuthal/180*M_PI);
     r.rotateX(-polar/180*M_PI);
   }
   else if (eAxis == axis::zaxis) {
-    G4cout << "zaxis" << std::endl;
     r.rotateZ(-azimuthal/180*M_PI);
     r.rotateY(-polar/180*M_PI);
   }
@@ -504,10 +501,8 @@ void G4FLUKALoader::LoadText(const G4String& text)
       fFileInfo.nTransform++;
     }
     else if (to_upper(token) == "START") {
-
     }
     else if (to_upper(token) == "STOP") {
-
     }
     else if (to_upper(token) == "STEPSIZE") {
       auto c = Card();
@@ -519,6 +514,38 @@ void G4FLUKALoader::LoadText(const G4String& text)
     }
     else if (to_upper(token) == "USRBIN") {
     }
+    else if (token == "RCC") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nRCC++;
+    }
+    else if (token == "XCC") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nXCC++;
+    }
+    else if (token == "YCC") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nYCC++;
+    }
+    else if (token == "ZCC") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nYCC++;
+    }
     else if (token == "REC") {
       auto b = Body();
       b.Parse(line, input, free, high_precision);
@@ -527,13 +554,29 @@ void G4FLUKALoader::LoadText(const G4String& text)
       fBodyMap[b.name] = b;
       fFileInfo.nREC++;
     }
-    else if (token == "RCC") {
+    else if (token == "XEC") {
       auto b = Body();
       b.Parse(line, input, free, high_precision);
       b.transform = fTransform;
       fBodies.emplace_back(b);
       fBodyMap[b.name] = b;
-      fFileInfo.nRCC++;
+      fFileInfo.nXEC++;
+    }
+    else if (token == "YEC") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nYEC++;
+    }
+    else if (token == "ZEC") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nZEC++;
     }
     else if (token == "RPP") {
       auto b = Body();
@@ -550,6 +593,38 @@ void G4FLUKALoader::LoadText(const G4String& text)
       fBodies.emplace_back(b);
       fBodyMap[b.name] = b;
       fFileInfo.nTRC++;
+    }
+    else if (token == "PLA") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nPLA++;
+    }
+    else if (token == "XYP") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nXYP++;
+    }
+    else if (token == "XZP") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nXZP++;
+    }
+    else if (token == "YZP") {
+      auto b = Body();
+      b.Parse(line, input, free, high_precision);
+      b.transform = fTransform;
+      fBodies.emplace_back(b);
+      fBodyMap[b.name] = b;
+      fFileInfo.nYZP++;
     }
     else if (token == "$start_transform") {
       fTransform = split(line,' ')[1];
@@ -680,7 +755,7 @@ void G4FLUKALoader::ConstructBodies() {
 
   // loop over cards and construct objects
   for (const auto& body : fBodies) {
-    if (body.keyword == "ARB") {
+    if      (body.keyword == "ARB") {
     }
     else if (body.keyword == "BOX") {
     }
@@ -709,6 +784,24 @@ void G4FLUKALoader::ConstructBodies() {
     else if (body.keyword == "ELL") {
     }
     else if (body.keyword == "TRC") {
+      auto vx = body.params[0]*10;
+      auto vy = body.params[1]*10;
+      auto vz = body.params[2]*10;
+      auto hx = body.params[3]*10;
+      auto hy = body.params[4]*10;
+      auto hz = body.params[5]*10;
+      auto r1 = body.params[6]*10;
+      auto r2 = body.params[7]*10;
+
+      auto solid = new G4HalfSpaceCircularCone(G4ThreeVector(vx,vy,vz),
+                                               G4ThreeVector(hx,hy,hz),
+                                               r1,r2);
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
+
     }
     else if (body.keyword == "RCC") {
       auto vx = body.params[0]*10;
@@ -757,24 +850,152 @@ void G4FLUKALoader::ConstructBodies() {
       fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "XCC") {
+      auto ay = body.params[0]*10;
+      auto az = body.params[1]*10;
+      auto r = body.params[2]*10;
+
+      auto solid = new G4HalfSpaceCircularCylinder(G4ThreeVector(-5e5/2,ay,az),
+                                                   G4ThreeVector(5e5,0,0),
+                                                   r);
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "YCC") {
+      auto ax = body.params[0]*10;
+      auto az = body.params[1]*10;
+      auto r = body.params[2]*10;
+
+      auto solid = new G4HalfSpaceCircularCylinder(G4ThreeVector(ax,-5e5/2,az),
+                                                   G4ThreeVector(0,05e5,0),
+                                                   r);
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "ZCC") {
+      auto ax = body.params[0]*10;
+      auto ay = body.params[1]*10;
+      auto r = body.params[2]*10;
+
+      auto solid = new G4HalfSpaceCircularCylinder(G4ThreeVector(ax,ay,-5e5/2),
+                                                   G4ThreeVector(0,0,5e5),
+                                                   r);
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "XEC") {
+      auto ay = body.params[0]*10;
+      auto az = body.params[1]*10;
+      auto ly = body.params[2]*10;
+      auto lz = body.params[3]*10;
+
+      auto solid = new G4HalfSpaceEllipticCylinder(G4ThreeVector(-5e5/2,ay,az),
+                                                     G4ThreeVector(5e5,0,0),
+                                                     G4ThreeVector(0,ly,0),
+                                                     G4ThreeVector(0, 0,lz));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "YEC") {
+      auto ax = body.params[0]*10;
+      auto az = body.params[1]*10;
+      auto lx = body.params[2]*10;
+      auto lz = body.params[3]*10;
+
+      auto solid = new G4HalfSpaceEllipticCylinder(G4ThreeVector(ax,-5e5/2,az),
+                                                     G4ThreeVector(0,5e5,0),
+                                                     G4ThreeVector(lx,0,0),
+                                                     G4ThreeVector(0, 0,lz));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "ZEC") {
-    }
-    else if (body.keyword == "XYP") {
-    }
-    else if (body.keyword == "XZP") {
-    }
-    else if (body.keyword == "YZP") {
+      auto ax = body.params[0]*10;
+      auto ay = body.params[1]*10;
+      auto lx = body.params[2]*10;
+      auto ly = body.params[3]*10;
+
+      auto solid = new G4HalfSpaceEllipticCylinder(G4ThreeVector(ax,ay,-5e5),
+                                                     G4ThreeVector(0,0,5e5),
+                                                     G4ThreeVector(lx,0,0),
+                                                     G4ThreeVector(0, ly,0));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "PLA") {
+      auto hx = body.params[0];
+      auto hy = body.params[1];
+      auto hz = body.params[2];
+
+      auto vx = body.params[3]*10;
+      auto vy = body.params[4]*10;
+      auto vz = body.params[5]*10;
+
+      auto solid = new G4HalfSpacePlane(G4ThreeVector(hx,hy,hz),
+                                        G4ThreeVector(vx,vy,vz));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
+    }
+    else if (body.keyword == "XYP") {
+      G4cout << body.name << G4endl;
+      auto vz = body.params[0]*10;
+
+      auto solid = new G4HalfSpacePlane(G4ThreeVector(0,0,1),
+                                        G4ThreeVector(0,0,vz));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
+    }
+    else if (body.keyword == "XZP") {
+      auto vy = body.params[0]*10;
+
+      auto solid = new G4HalfSpacePlane(G4ThreeVector(0,1,0),
+                                        G4ThreeVector(0,vy,0));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
+    }
+    else if (body.keyword == "YZP") {
+      auto vx = body.params[0]*10;
+
+      auto solid = new G4HalfSpacePlane(G4ThreeVector(0,1,0),
+                                        G4ThreeVector(vx,0,0));
+
+      if (body.transform != "") {
+        solid->Rotate(fTransformMap[body.transform]->NetRotation());
+        solid->Translate(fTransformMap[body.transform]->NetTranslation());
+      }
+      fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "QUA") {
     }
@@ -787,6 +1008,7 @@ void G4FLUKALoader::ConstructRegions() {
     for (const auto& zone : region.zones) {
       auto z = new G4HalfSpaceZone();
       for (const auto& sao : zone.opAndBodies) {
+        G4cout << sao.first << " " << sao.second << " " << fSurfaceMap[sao.second] << G4endl;;
         if (sao.first == operation::inside) {
           z->AddIntersection(fSurfaceMap[sao.second]);
         }
