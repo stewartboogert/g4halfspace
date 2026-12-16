@@ -47,7 +47,11 @@ int main(int argc, char** argv)
 
   auto* runManager = G4RunManagerFactory::CreateRunManager();
 
-  runManager->SetUserInitialization(new DetectorConstruction(solid));
+  if (argc == 3)
+    runManager->SetUserInitialization(new DetectorConstruction(solid));
+  else if (argc == 2)
+    runManager->SetUserInitialization(new DetectorConstruction(&loader));
+
   runManager->SetUserInitialization(new ActionInitialization());
   runManager->SetUserInitialization(new FTFP_BERT);
 
