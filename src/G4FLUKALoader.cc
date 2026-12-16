@@ -961,7 +961,6 @@ void G4FLUKALoader::ConstructBodies() {
       fSurfaceMap[body.name] = solid;
     }
     else if (body.keyword == "XYP") {
-      G4cout << body.name << G4endl;
       auto vz = body.params[0]*10;
 
       auto solid = new G4HalfSpacePlane(G4ThreeVector(0,0,1),
@@ -1008,7 +1007,6 @@ void G4FLUKALoader::ConstructRegions() {
     for (const auto& zone : region.zones) {
       auto z = new G4HalfSpaceZone();
       for (const auto& sao : zone.opAndBodies) {
-        G4cout << sao.first << " " << sao.second << " " << fSurfaceMap[sao.second] << G4endl;;
         if (sao.first == operation::inside) {
           z->AddIntersection(fSurfaceMap[sao.second]);
         }
