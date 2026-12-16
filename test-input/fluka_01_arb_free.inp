@@ -1,0 +1,18 @@
+GEOBEGIN                                                              COMBNAME
+    0    0          
+RPP body1      -1000 1000 -1000 1000 -1000 1000
+ARB body2      -50 -50 -50 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ARB body2      -44.2 -36.5 35.0 -44.2 -33.5 35.0 -37.1 -31.0 35.0 -37.1 -39.0
+              35.0 -44.2 -36.5 0.0 -44.2 -33.5 0.0 -37.1 -31.0 0.0 -37.1 -39.0
+              0.0 1234. 1562. 5876. 1485. 4378. 6732.
+END
+REG1         5 
+REG1         5 
+REG1         5 +body1 -body2
+END
+GEOEND
+FREE
+ASSIGNMA  , VACUUM, REG1
+ASSIGNMA  , VACUUM, REG1
+ASSIGNMA  , BLCKHOLE, REG1
+STOP

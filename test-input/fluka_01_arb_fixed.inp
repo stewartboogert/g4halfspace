@@ -1,0 +1,8 @@
+GEOBEGIN                                                              COMBNAME
+    0    0          
+RPP body1      -1000 1000 -1000 1000 -1000 1000
+ARB body2      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+END
+END
+GEOEND
+STOP
